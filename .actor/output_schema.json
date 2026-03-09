@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Google Position Checker Output",
+  "description": "Keyword rank positions in Google search results — position, URL, title, featured snippet status, People Also Ask questions, and full SERP data.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Keyword Rankings",
+      "description": "Per-keyword Google search positions with rank, URL, snippet, featured snippet detection, PAA questions, and optional full SERP data.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

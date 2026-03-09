@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "google-position-checker",
+  "title": "Google Position Checker",
+  "description": "Check Google search rankings for any domain and keywords. Track positions across 230+ countries, mobile/desktop, with featured snippet and People Also Ask detection. Bulk check up to 1,000 keywords.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "environmentVariables": {},
+  "meta": {
+    "categories": ["SEO_TOOLS", "DEVELOPER_TOOLS"],
+    "defaultRunOptions": {
+      "build": "latest",
+      "memoryMbytes": 4096,
+      "timeoutSecs": 3600
+    }
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

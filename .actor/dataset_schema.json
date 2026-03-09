@@ -1,0 +1,180 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "title": "Keyword",
+        "description": "The search keyword that was checked"
+      },
+      "domain": {
+        "type": "string",
+        "title": "Target Domain",
+        "description": "The domain being tracked (e.g., apify.com)"
+      },
+      "position": {
+        "type": ["integer", "null"],
+        "title": "Rank Position",
+        "description": "Position in search results (1-based). Null if not found. 0 if owns featured snippet."
+      },
+      "page": {
+        "type": ["integer", "null"],
+        "title": "Page",
+        "description": "SERP page number (1 = first page, 2 = second page, etc.)"
+      },
+      "url": {
+        "type": ["string", "null"],
+        "title": "Ranked URL",
+        "description": "Full URL of the ranked page from the target domain"
+      },
+      "title": {
+        "type": ["string", "null"],
+        "title": "Page Title",
+        "description": "Title of the ranked search result"
+      },
+      "snippet": {
+        "type": ["string", "null"],
+        "title": "Snippet",
+        "description": "Description snippet shown in the search result"
+      },
+      "displayUrl": {
+        "type": ["string", "null"],
+        "title": "Display URL",
+        "description": "Breadcrumb-style URL shown in the search result"
+      },
+      "additionalPositions": {
+        "type": "array",
+        "title": "Additional Positions",
+        "description": "Other positions where the same domain appears in the SERP",
+        "items": {
+          "type": "object",
+          "properties": {
+            "position": { "type": "integer" },
+            "url": { "type": "string" },
+            "title": { "type": "string" }
+          }
+        }
+      },
+      "country": {
+        "type": "string",
+        "title": "Country",
+        "description": "Country code used for the search (e.g., us, gb)"
+      },
+      "language": {
+        "type": "string",
+        "title": "Language",
+        "description": "Language code used for the search (e.g., en)"
+      },
+      "location": {
+        "type": "string",
+        "title": "Location",
+        "description": "Geo-specific location used (if any)"
+      },
+      "device": {
+        "type": "string",
+        "title": "Device",
+        "description": "Device type used for the search: desktop or mobile"
+      },
+      "featuredSnippet": {
+        "type": ["object", "null"],
+        "title": "Featured Snippet",
+        "description": "Featured snippet data (position 0 ownership)",
+        "properties": {
+          "isOwner": { "type": "boolean" },
+          "ownerDomain": { "type": ["string", "null"] },
+          "ownerUrl": { "type": ["string", "null"] },
+          "content": { "type": ["string", "null"] }
+        }
+      },
+      "peopleAlsoAsk": {
+        "type": "array",
+        "title": "People Also Ask",
+        "description": "People Also Ask questions from the SERP",
+        "items": { "type": "string" }
+      },
+      "localPack": {
+        "type": ["array", "null"],
+        "title": "Local Pack",
+        "description": "Google Maps / local pack results if present",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "address": { "type": ["string", "null"] },
+            "rating": { "type": ["string", "null"] },
+            "reviewCount": { "type": ["string", "null"] }
+          }
+        }
+      },
+      "knowledgePanel": {
+        "type": "boolean",
+        "title": "Knowledge Panel",
+        "description": "Whether a Knowledge Panel was detected on this SERP"
+      },
+      "totalResults": {
+        "type": ["string", "null"],
+        "title": "Total Results",
+        "description": "Total number of search results reported by Google (e.g., 1,240,000,000)"
+      },
+      "serp": {
+        "type": "array",
+        "title": "Full SERP",
+        "description": "All search result entries (only populated when includeSerp is true)",
+        "items": {
+          "type": "object",
+          "properties": {
+            "position": { "type": "integer" },
+            "url": { "type": "string" },
+            "title": { "type": "string" },
+            "domain": { "type": "string" },
+            "snippet": { "type": ["string", "null"] },
+            "displayUrl": { "type": ["string", "null"] },
+            "isAd": { "type": "boolean" },
+            "isFeaturedSnippet": { "type": "boolean" }
+          }
+        }
+      },
+      "error": {
+        "type": ["string", "null"],
+        "title": "Error Message",
+        "description": "Human-readable error message if the check failed"
+      },
+      "errorCode": {
+        "type": ["string", "null"],
+        "title": "Error Code",
+        "description": "Machine-readable error code (e.g., BLOCKED_BY_GOOGLE, CAPTCHA_DETECTED)"
+      },
+      "checkedAt": {
+        "type": "string",
+        "title": "Checked At",
+        "description": "ISO 8601 timestamp when this keyword was checked"
+      }
+    },
+    "required": ["keyword", "checkedAt"]
+  },
+  "views": {
+    "overview": {
+      "title": "Keyword Rankings",
+      "description": "Google search position results per keyword",
+      "transformation": {
+        "fields": ["keyword", "domain", "position", "page", "url", "title", "country", "device", "checkedAt"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "keyword": { "label": "Keyword", "format": "text" },
+          "domain": { "label": "Domain", "format": "text" },
+          "position": { "label": "Position", "format": "number" },
+          "page": { "label": "Page", "format": "number" },
+          "url": { "label": "Ranked URL", "format": "link" },
+          "title": { "label": "Page Title", "format": "text" },
+          "country": { "label": "Country", "format": "text" },
+          "device": { "label": "Device", "format": "text" },
+          "checkedAt": { "label": "Checked At", "format": "text" }
+        }
+      }
+    }
+  }
+}

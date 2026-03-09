@@ -1,0 +1,105 @@
+{
+  "title": "Google Position Checker Input",
+  "description": "Configure keywords and domain to check rankings for. The actor checks where your target domain appears in Google search results for each keyword.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Keywords",
+      "description": "List of keywords to check Google rankings for. Up to 1,000 keywords per run.",
+      "type": "array",
+      "default": ["apify web scraper"],
+      "editor": "stringList"
+    },
+    "domain": {
+      "title": "Target Domain",
+      "description": "Domain to find in search results (e.g., apify.com). Do not include https:// or trailing slashes. Leave empty to return top-ranked result for each keyword.",
+      "type": "string",
+      "default": "",
+      "editor": "textfield"
+    },
+    "maxPosition": {
+      "title": "Max Position to Check",
+      "description": "Maximum SERP position to check (1–100). Positions beyond this are not checked.",
+      "type": "integer",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 100,
+      "editor": "number"
+    },
+    "country": {
+      "title": "Country",
+      "description": "Google country code for localised results (ISO 3166-1 alpha-2, e.g., us, gb, de, fr, au). Determines which Google domain is queried.",
+      "type": "string",
+      "default": "us",
+      "editor": "textfield"
+    },
+    "language": {
+      "title": "Language",
+      "description": "Search language code (ISO 639-1, e.g., en, es, fr, de, ja). Affects the language of results returned.",
+      "type": "string",
+      "default": "en",
+      "editor": "textfield"
+    },
+    "location": {
+      "title": "Location",
+      "description": "Geo-specific location for hyper-local results (e.g., New York, NY or London, England). Uses Google's uule parameter. Leave empty for country-level results.",
+      "type": "string",
+      "default": "",
+      "editor": "textfield"
+    },
+    "device": {
+      "title": "Device Type",
+      "description": "Device type to simulate when fetching search results. Mobile and desktop rankings can differ significantly.",
+      "type": "string",
+      "enum": ["desktop", "mobile"],
+      "default": "desktop",
+      "editor": "select"
+    },
+    "includeSerp": {
+      "title": "Include Full SERP",
+      "description": "Include all ranked results in the output (not just the target domain's position). Useful for full competitive analysis.",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "includeFeaturedSnippet": {
+      "title": "Detect Featured Snippet",
+      "description": "Detect and return featured snippet data — including which domain owns the snippet at position 0.",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "includePeopleAlsoAsk": {
+      "title": "Extract People Also Ask",
+      "description": "Extract People Also Ask questions from the search results page.",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "includeLocalPack": {
+      "title": "Detect Local Pack",
+      "description": "Detect and return Google Maps / local pack results if present (business name, address, rating).",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "includeAds": {
+      "title": "Include Paid Ads",
+      "description": "Include Google paid ads (sponsored) results in the SERP data and flag them as isAd: true.",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "description": "Proxy settings. Residential proxies are strongly recommended — Google blocks datacenter IPs for search queries.",
+      "type": "object",
+      "default": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": ["RESIDENTIAL"]
+      },
+      "editor": "proxy"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@junipr/google-position-checker",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Check Google search rankings for any domain and keywords across 230+ countries, mobile/desktop, with featured snippet and People Also Ask detection.",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "node dist/main.js",
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "apify": "^3.2.0",
+    "crawlee": "^3.11.0",
+    "cheerio": "^1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^20.0.0"
+  },
+  "author": "Jesse Eldridge <dev@junipr.io>",
+  "license": "MIT"
+}
